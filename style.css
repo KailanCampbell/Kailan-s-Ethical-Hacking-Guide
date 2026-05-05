@@ -1,0 +1,469 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #0a0e0a;
+  --surface: #0f1410;
+  --surface2: #141a14;
+  --border: #1e2e1e;
+  --green: #00ff41;
+  --green-dim: #00c832;
+  --green-faint: rgba(0, 255, 65, 0.08);
+  --green-glow: rgba(0, 255, 65, 0.25);
+  --text: #c8d8c8;
+  --text-dim: #6a8a6a;
+  --text-muted: #3a5a3a;
+  --accent: #00ff41;
+  --red: #ff4136;
+  --yellow: #ffd700;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 17px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* Scanline overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0,0,0,0.03) 2px,
+    rgba(0,0,0,0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+a { color: var(--green); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10, 14, 10, 0.95);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  gap: 0;
+  padding: 0 2rem;
+  height: 56px;
+}
+
+.nav-logo {
+  font-family: 'Share Tech Mono', monospace;
+  color: var(--green);
+  font-size: 1rem;
+  letter-spacing: 2px;
+  margin-right: auto;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+
+.nav-logo span { color: var(--text-dim); }
+
+nav a {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 1.5px;
+  color: var(--text-dim);
+  padding: 0 1rem;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  text-decoration: none !important;
+  text-transform: uppercase;
+}
+
+nav a:hover, nav a.active {
+  color: var(--green);
+  border-bottom-color: var(--green);
+}
+
+/* ── SEARCH BAR ── */
+.search-wrapper {
+  position: relative;
+  margin-left: 1.5rem;
+}
+
+#search-input {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.72rem;
+  padding: 6px 12px 6px 30px;
+  width: 180px;
+  outline: none;
+  transition: border-color 0.2s, width 0.3s;
+  letter-spacing: 1px;
+}
+
+#search-input:focus {
+  border-color: var(--green);
+  width: 220px;
+  box-shadow: 0 0 8px var(--green-glow);
+}
+
+.search-icon {
+  position: absolute;
+  left: 9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-dim);
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+
+#search-results {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 280px;
+  background: var(--surface);
+  border: 1px solid var(--green-dim);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+  display: none;
+  z-index: 200;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+#search-results.active { display: block; }
+
+.search-result-item {
+  display: block;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--text);
+  text-decoration: none !important;
+  transition: background 0.15s;
+}
+
+.search-result-item:hover { background: var(--green-faint); color: var(--green); }
+.search-result-item:last-child { border-bottom: none; }
+.search-result-item .res-page { color: var(--green); display: block; margin-bottom: 2px; }
+.search-result-item .res-snippet { color: var(--text-dim); font-size: 0.65rem; }
+.no-results { padding: 14px; color: var(--text-dim); font-family: 'Share Tech Mono', monospace; font-size: 0.72rem; }
+
+mark {
+  background: transparent;
+  color: var(--green);
+  font-weight: bold;
+}
+
+/* ── LAYOUT ── */
+.page-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 3rem 2rem 5rem;
+}
+
+/* ── HERO (homepage) ── */
+.hero {
+  padding: 5rem 2rem 3rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.hero-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--green);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin-bottom: 1.5rem;
+}
+
+.hero h1 .hl { color: var(--green); }
+
+.hero-desc {
+  font-size: 1.1rem;
+  color: var(--text-dim);
+  max-width: 600px;
+  margin-bottom: 2.5rem;
+}
+
+.terminal-prompt {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--green);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1rem 1.4rem;
+  display: inline-block;
+  margin-bottom: 3rem;
+}
+
+.terminal-prompt .cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  background: var(--green);
+  vertical-align: text-bottom;
+  animation: blink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ── SECTION DIVIDER ── */
+.section-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--green);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+h2.section-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── INFO CARDS ── */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-bottom: 3rem;
+}
+
+.card {
+  background: var(--surface);
+  padding: 1.5rem;
+  transition: background 0.2s;
+}
+
+.card:hover { background: var(--surface2); }
+
+.card-icon {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 1.4rem;
+  color: var(--green);
+  margin-bottom: 0.75rem;
+}
+
+.card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 0.4rem;
+  letter-spacing: 0.5px;
+}
+
+.card p {
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  line-height: 1.5;
+}
+
+/* ── TOOL LINKS GRID ── */
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  margin-bottom: 3rem;
+}
+
+.tool-card {
+  background: var(--surface);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: background 0.2s;
+  text-decoration: none !important;
+}
+
+.tool-card:hover { background: var(--green-faint); }
+.tool-card:hover .tool-name { color: var(--green); }
+
+.tool-num {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+}
+
+.tool-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+}
+
+.tool-desc {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+}
+
+/* ── DEFINITIONS ── */
+.definitions { max-width: 700px; }
+
+.definitions p { margin-bottom: 1.2rem; color: var(--text); }
+
+.definitions h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 2rem 0 0.75rem;
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 1px;
+}
+
+/* ── CODE BLOCK ── */
+.code-block {
+  background: #060a06;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--green);
+  padding: 1.25rem 1.5rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.82rem;
+  color: var(--text);
+  overflow-x: auto;
+  margin: 1.5rem 0;
+  line-height: 1.8;
+}
+
+.code-block .comment { color: var(--text-muted); }
+.code-block .cmd { color: var(--green); }
+.code-block .flag { color: var(--yellow); }
+.code-block .val { color: #7ec8e3; }
+.code-block .out { color: var(--text-dim); }
+.code-block .found { color: var(--green); font-weight: bold; }
+
+/* ── ETHICS BOX ── */
+.ethics-box {
+  border: 1px solid var(--red);
+  background: rgba(255, 65, 54, 0.05);
+  padding: 1.5rem;
+  margin: 2rem 0;
+}
+
+.ethics-box .ethics-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.72rem;
+  color: var(--red);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.ethics-box p { color: var(--text); margin-bottom: 0.75rem; }
+.ethics-box p:last-child { margin-bottom: 0; }
+
+/* ── DEFENSE LIST ── */
+.defense-list {
+  list-style: none;
+  margin: 1rem 0 1.5rem;
+}
+
+.defense-list li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.defense-list li::before {
+  content: '▸';
+  color: var(--green);
+  font-family: 'Share Tech Mono', monospace;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ── PAGE HEADER ── */
+.page-header {
+  padding: 3.5rem 2rem 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+}
+
+.page-header .page-num {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+  margin-bottom: 0.5rem;
+}
+
+.page-header h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.page-header .page-subtitle {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--green);
+  letter-spacing: 2px;
+}
+
+/* ── FOOTER ── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem;
+  text-align: center;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+}
+
+/* ── HIGHLIGHT ── */
+.highlight-text { color: var(--green); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  nav { padding: 0 1rem; gap: 0; overflow-x: auto; }
+  .search-wrapper { display: none; }
+  nav a { padding: 0 0.6rem; font-size: 0.62rem; }
+  .page-wrap, .hero { padding-left: 1rem; padding-right: 1rem; }
+}

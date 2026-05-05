@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brute Force // Kailan's Ethical Hacking Guide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">&gt;_ <span>EthicalHack</span></a>
+  <a href="index.html">Home</a>
+  <a href="cli.html">CLI</a>
+  <a href="ssh.html">SSH</a>
+  <a href="nmap.html">Nmap</a>
+  <a href="wireshark.html">Wireshark</a>
+  <a href="hydra.html">Hydra</a>
+  <a href="bruteforce.html">Brute Force</a>
+  <div class="search-wrapper">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="search-input" placeholder="SEARCH..." autocomplete="off" spellcheck="false">
+    <div id="search-results"></div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="page-num">// 06</div>
+  <h1>Brute-Force Attacks</h1>
+  <div class="page-subtitle">THE METHOD BEHIND CREDENTIAL ATTACKS</div>
+</div>
+
+<div class="page-wrap">
+
+  <div class="section-label">// Concept Page</div>
+  <h2 class="section-title">Brute Force as a Method</h2>
+
+  <div class="definitions">
+    <p>
+      A brute force attack is a method where if you don't know the
+      right answer, try every possible answer until one works. Brute force involves
+      generating every possible combination of characters (aaa, aab, aac, ..., zzzzzz) and
+      testing each one against a login.
+    </p>
+    <p>
+      A pure brute force attack is timely and costs computers resources. A 12 character password with mixed
+      case, numbers, and symbols has trillions of possible combinations. At 1,000 guesses per second,
+      cracking it would take longer than the age of the universe.
+    </p>
+    <p>
+      This is why attackers use a smarter variant: the
+      <span class="highlight-text">dictionary attack</span>.
+    </p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">B</div>
+      <h3>Brute Force</h3>
+      <p>Try every possible combination systematically. It will work eventually, but  for many passwords it can take years. 
+        Without the capabilities of quantum computing, this method is limited - for now, at least.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">D</div>
+      <h3>Dictionary Attack</h3>
+      <p>Try only passwords from a known list of leaked passwords, common patterns, names, and numbers.</p>
+    </div>
+  </div>
+
+  <div class="section-label">// Pentest Scenario</div>
+  <h2 class="section-title">Where in an Engagement</h2>
+
+  <div class="definitions">
+    <p>
+      During a network test, an SSH service on port 22 using Nmap is discovered.
+      The target org uses a common account name (admin) — across their infrastructure.
+      The tester runs Hydra with the rockyou.txt wordlist against the SSH service.
+    </p>
+    <p>
+      Within minutes, Hydra finds that the password is "summer2023". The tester reports the
+      issue and stops — going no further than that. The report entry looks like this:
+    </p>
+  </div>
+
+  <div class="code-block">
+<span class="comment">── Pentest Report Finding ──</span>
+
+<span class="out">FINDING: Weak SSH Credentials : Critical</span>
+<span class="out">HOST:     192.168.1.50</span>
+<span class="out">SERVICE:  SSH (port 22)</span>
+<span class="out">CREDS:    admin / summer2023</span>
+<span class="out"></span>
+<span class="out">RISK: An attacker with network access could gain full </span>
+<span class="out">      access to this host using publicly available tools in under</span>
+<span class="out">      5 minutes.</span>
+<span class="out"></span>
+<span class="found">RECOMMENDATION:</span>
+<span class="out">  1. Change all SSH passwords to 12+ character random strings</span>
+<span class="out">  2. Enable MFA for all remote access</span>
+<span class="out">  3. Implement account lockout after 5 failed attempts</span>
+  </div>
+
+  <div class="section-label">// Defenses</div>
+  <h2 class="section-title">Three Layers of Defense</h2>
+
+  <ul class="defense-list">
+    <li>
+      <div>
+        <strong style="color:#fff">Account Lockout Policies</strong> - Lock an account after a few
+        failed login attempts, which delays hackers by forcing them to wait.
+        This makes brute force impractical and time consuming for a malicious entity.
+      </div>
+    </li>
+    <li>
+      <div>
+        <strong style="color:#fff">Rate Limiting</strong> - Automatically block IP
+        addresses that generate too many failed logins in a short period of time. A host that makes 
+        hundreds of failed logins will get blacklisted before it gets to the correct passcode.
+      </div>
+    </li>
+    <li>
+      <div>
+        <strong style="color:#fff">Multi-Factor Authentication</strong> - Require a second
+        verification step that an attacker can't access from a wordlist, such as an SMS code or authenticator app.
+      </div>
+    </li>
+    <li>
+      <div>
+        <strong style="color:#fff">Strong Password Requirements</strong> - Require passwords to have a minimum length
+        (12+ chars), with complex structures (must include a non-letter character like numbers of symbols). Prevent users from choosing "summer2023" in the first place.
+      </div>
+    </li>
+  </ul>
+
+  <div class="ethics-box">
+    <div class="ethics-label">// Legal Note</div>
+    <p>
+      Understanding brute-force attacks is essential for defending against them. Building these
+      defenses, testing them in a lab environment, and reviewing htem with permission is legal, while running any credential attack against a system 
+      you do not own or have explicit authorization to test is illegal, regardless of your intent.
+    </p>
+  </div>
+
+</div>
+
+<footer>&copy; KAILAN'S ETHICAL HACKING GUIDE &nbsp;
+<script src="script.js"></script>
+</body>
+</html>

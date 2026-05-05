@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hydra // Kailan's Ethical Hacking Guide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">&gt;_ <span>Kailan's Ethical Hacking Guide</span></a>
+  <a href="index.html">Home</a>
+  <a href="cli.html">CLI</a>
+  <a href="ssh.html">SSH</a>
+  <a href="nmap.html">Nmap</a>
+  <a href="wireshark.html">Wireshark</a>
+  <a href="hydra.html">Hydra</a>
+  <a href="bruteforce.html">Brute Force</a>
+  <div class="search-wrapper">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="search-input" placeholder="SEARCH..." autocomplete="off" spellcheck="false">
+    <div id="search-results"></div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="page-num">// 05</div>
+  <h1>Hydra</h1>
+  <div class="page-subtitle">CREDENTIAL BRUTE FORCE TOOL</div>
+</div>
+
+<div class="page-wrap">
+
+  <div class="section-label">// What Hydra Does</div>
+  <div class="definitions">
+    <p>
+      Hydra is a fast login crackerthat takes a username (or list of usernames),
+      a list of passwords, and a target service, and rapidly attempts to log in using every
+      combination until one works. It supports dozens of protocols: SSH, FTP, HTTP, RDP, and more.
+    </p>
+    <p>
+      Wordlists are text files that contain a mix of words that can be used by hackers, like Hydra, 
+      to guess your passwords or other sensitive login information.Security testers use Hydra to check 
+      whether accounts on a system use weak or default passwords. If so, they are at higher risk of being
+       targeted by hackers. An example Hydra command is below:
+    </p>
+
+  </div>
+
+ 
+  <div class="code-block">
+<span class="out">[DATA] attacking ssh://192.168.1.50:22/</span>
+<span class="out">[DATA] 16 tasks, 1 server, 14344399 login tries</span>
+<span class="found">[22][ssh] host: 192.168.1.50   login: admin   password: password1</span>
+<span class="out">1 of 1 target successfully completed</span>
+  </div>
+
+  <div class="ethics-box">
+    <div class="ethics-label">// Ethics — Required Reading</div>
+    <p>
+      Running Hydra against any system you do not have permission for breaking in is a
+      federal crime under the Computer Fraud and Abuse Act (18 U.S.C. § 1030). This is a 
+      federal law with real consequences: including fines and up to 10 years in prison for
+      a first offense, more for repeat offenses or damage caused.
+    </p>
+    <p>
+      Hydra itself is just a technology, but using them without authorization transforms a security
+      test into a cyberattack. Never run Hydra or any offensive tool outside a lab or without permission.
+    </p>
+  </div>
+
+  <div class="section-label">// Defenses</div>
+  <h2 class="section-title">How Organizations Stop Brute Force</h2>
+
+  <ul class="defense-list">
+    <li>
+      <div>
+        <strong style="color:#fff">Account Lockouts</strong> - After a set number of failed attempts, the account is 
+        locked and requires the user to wait before logging back in. Hydra can't guess its way in if the account keeps locking.
+      </div>
+    </li>
+    <li>
+      <div>
+        <strong style="color:#fff">Rate Limiting</strong> - The server slows down or blocks
+        login attempts after a threshold is hit. A tool making 16 attempts per second will be
+        stopped before it gets through 100 guesses.
+      </div>
+    </li>
+    <li>
+      <div>
+        <strong style="color:#fff">Multi-Factor Authentication (MFA)</strong> - Even if Hydra
+        finds the correct password, a second factor (phone code, hardware key) prevents login.
+        This is the most robust defense because the password alone is no longer enough. This defense is most common now 
+        even on personal devices and equipment because of it's efficiency and good reputation.
+      </div>
+    </li>
+  </ul>
+
+</div>
+
+<footer>&copy; KAILAN'S ETHICAL HACKING GUIDE &nbsp;
+  <script src="script.js"></script>
+  </body>
+  </html>
+  

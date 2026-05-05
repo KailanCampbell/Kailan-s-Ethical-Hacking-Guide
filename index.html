@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EthicalHacking // Knowledge Repository</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">&gt;_ <span>Kailan's Ethical Hacking Guide</span></a>
+  <a href="index.html">Home</a>
+  <a href="cli.html">CLI</a>
+  <a href="ssh.html">SSH</a>
+  <a href="nmap.html">Nmap</a>
+  <a href="wireshark.html">Wireshark</a>
+  <a href="hydra.html">Hydra</a>
+  <a href="bruteforce.html">Brute Force</a>
+  <div class="search-wrapper">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="search-input" placeholder="SEARCH..." autocomplete="off" spellcheck="false">
+    <div id="search-results"></div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-label">// Knowledge Repository v1.0</div>
+  <h1>Ethical<br><span class="hl">Hacking</span></h1>
+  <p class="hero-desc">
+    A complete guide to cybersecurity and the topics that are needed to become ethical hackers
+  </p>
+  <div class="terminal-prompt">
+    $ whoami &nbsp;<span style="color:var(--text-dim)">→</span>&nbsp; <span id="typewriter"></span><span class="cursor"></span>
+  </div>
+</section>
+
+<div class="page-wrap">
+
+  <!-- What is Ethical Hacking -->
+  <div class="section-label">// 00</div>
+  <h2 class="section-title">What is Ethical Hacking?</h2>
+
+  <div class="definitions">
+    <p>
+      Ethical hacking is breaking into a system with the owner’s permission to find ways to improve their security.
+      They are tasked with finding security weaknesses before malicious actors do. White Hat hackers that conduct
+      ethical hacking utilize the same as an attacker. The difference is
+      with <span class="highlight-text">permission</span> and <span class="highlight-text">intent</span>.
+    </p>
+    <p>
+      Without express permission, running a port scan against someone else's system is
+      illegal under laws like the Computer Fraud and Abuse Act (CFAA). However, if a company authorizes you to hack them, it is a legitimate and profitable service.
+    </p>
+  </div>
+
+  <div class="card-grid" style="margin-top:1.5rem;">
+    <div class="card">
+      <div class="card-icon">✓</div>
+      <h3>Ethical Hacking</h3>
+      <p>White hat hackers break into systems <span class="highlight-text">WITH</span> permission and reporting vulnerbilities to the company.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">✗</div>
+      <h3>Illegal Hacking</h3>
+      <p>Black hat hackers break into systems <span class="highlight-text" style="color:red">WITHOUT</span> permission and for ransom or stealing information.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">≡</div>
+      <h3>Same Tools</h3>
+      <p>Both use the same set of tools like Nmap, Hydra, and Wireshark. The only difference is regarding permission.</p>
+    </div>
+  </div>
+
+  <div class="definitions">
+    <h3>Why Organizations Hire Ethical Hackers</h3>
+    <p>
+      Every system has gaps. The question is whether <em>you</em> find them or an attacker does.
+      Corporations hire ethical hackers to work on strengthening their cybersecurity and finding and catching any vulnerabilities in systems. 
+      With the power of minds who think like a hacker, they have a unique perspetive that lets them do an excellent job in understanding weak points in a server.
+      Cybersecurity is necessary for any online service. It can become very lucrative to join a cybersecurity detail of a company.
+    </p>
+  </div>
+
+  <!-- Tools Section -->
+  <div class="section-label" style="margin-top:3rem;">// Tools Covered</div>
+  <h2 class="section-title">Tool Reference Pages</h2>
+
+  <div class="tool-grid">
+    <a href="cli.html" class="tool-card">
+      <span class="tool-num">01 // CLI</span>
+      <span class="tool-name">Command Line</span>
+      <span class="tool-desc">The foundation of all security work</span>
+    </a>
+    <a href="ssh.html" class="tool-card">
+      <span class="tool-num">02 // SSH</span>
+      <span class="tool-name">Secure Shell</span>
+      <span class="tool-desc">Encrypted remote access</span>
+    </a>
+    <a href="nmap.html" class="tool-card">
+      <span class="tool-num">03 // NMAP</span>
+      <span class="tool-name">Network Mapper</span>
+      <span class="tool-desc">Discover hosts and open ports</span>
+    </a>
+    <a href="wireshark.html" class="tool-card">
+      <span class="tool-num">04 // WIRESHARK</span>
+      <span class="tool-name">Packet Analyzer</span>
+      <span class="tool-desc">Read live network traffic</span>
+    </a>
+    <a href="hydra.html" class="tool-card">
+      <span class="tool-num">05 // HYDRA</span>
+      <span class="tool-name">Hydra</span>
+      <span class="tool-desc">Credential brute-force testing</span>
+    </a>
+    <a href="bruteforce.html" class="tool-card">
+      <span class="tool-num">06 // BRUTE FORCE</span>
+      <span class="tool-name">Brute Force</span>
+      <span class="tool-desc">Attack methods and defenses</span>
+    </a>
+  </div>
+
+  <!-- Key Principle -->
+  <div class="ethics-box">
+    <div class="ethics-label">// Core Principle</div>
+    <p>
+      <span class="highlight-text" style="color:red">NEVER</span> break into any system without expressed permission.
+      This is a criminal act and could result in you becoming charged with a crime or sued.
+    </p>
+  </div>
+
+</div>
+
+<footer>&copy; KAILAN'S ETHICAL HACKING GUIDE &nbsp;</footer>
+
+<script src="script.js"></script>
+<script>
+  // Typewriter
+  const words = ['authorized_tester', 'security_researcher', 'penetration_tester'];
+  let wi = 0, ci = 0, deleting = false;
+  const el = document.getElementById('typewriter');
+
+  function type() {
+    const word = words[wi];
+    if (!deleting) {
+      el.textContent = word.slice(0, ++ci);
+      if (ci === word.length) { deleting = true; setTimeout(type, 1800); return; }
+    } else {
+      el.textContent = word.slice(0, --ci);
+      if (ci === 0) { deleting = false; wi = (wi + 1) % words.length; }
+    }
+    setTimeout(type, deleting ? 60 : 90);
+  }
+  type();
+</script>
+</body>
+</html>

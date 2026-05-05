@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nmap // Kailan's Ethical Hacking Guide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">&gt;_ <span>Kailan's Ethical Hacking Guide</span></a>
+  <a href="index.html">Home</a>
+  <a href="cli.html">CLI</a>
+  <a href="ssh.html">SSH</a>
+  <a href="nmap.html">Nmap</a>
+  <a href="wireshark.html">Wireshark</a>
+  <a href="hydra.html">Hydra</a>
+  <a href="bruteforce.html">Brute Force</a>
+  <div class="search-wrapper">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="search-input" placeholder="SEARCH..." autocomplete="off" spellcheck="false">
+    <div id="search-results"></div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="page-num">// 03</div>
+  <h1>Nmap</h1>
+  <div class="page-subtitle">NETWORK RECONNAISSANCE</div>
+</div>
+
+<div class="page-wrap">
+
+  <div class="section-label">// Definition</div>
+  <h2 class="section-title">What is Nmap?</h2>
+
+  <div class="definitions">
+    <p>
+      Nmap is an open-source, free network scanner commonly utilized by cybersecurity experts. 
+      Network scanners run reconnaissance on servers you are connected to. Nmap gives you the 
+      ability to view port information and other surface-level data for all nodes in the network. 
+      This is a massive help when trying to understand ways hackers can break into your system. 
+      By analyzing the ports and patterns of entry, you can shut down any serious hacking attempt 
+      before it begins.
+
+    </p>
+    <p>
+      It is basically like knocking on every door in a building and analyzing which ones are closed, 
+      which ones are open, and through what entryways. Except the building is a network and the doors are
+      <span class="highlight-text">ports</span>.
+    </p>
+
+    <h3>What Are Ports?</h3>
+    <p>
+      Every networked service listens on a numbered port (0 to 65535). SSH uses port 22. HTTP uses
+      port 80. HTTPS uses 443. When Nmap shows a port as an open one, it
+      means a service is actively listening and accepting connections on that port. To a hacker,
+      each open port is a potential entry point. A potential output is below:
+    </p>
+  </div>
+
+  <div class="code-block">
+<span class="out">nmap -SV 192.168.1.100</span><br/>
+<span class="out">Nmap scan report for 192.168.1.100</span>
+<span class="out">Host is up (0.0023s latency).</span>
+<span class="out"></span>
+<span class="out">PORT      STATE  SERVICE  VERSION</span>
+<span class="out">22/tcp    open   ssh      OpenSSH 7.9 (Raspbian)</span>
+<span class="out">80/tcp    open   http     Apache httpd 2.4.38</span>
+<span class="out">3306/tcp  open   mysql    MySQL 5.7.36</span>
+<span class="out">5900/tcp  open   vnc      RealVNC 5.3</span>
+  </div>
+  <div class="definitions">
+  <p>
+    These results show the main ports that are open, such as SSH and HTTP ports, 
+    and what softwares they are using, like Apache or OpenSSH.
+  </p>
+</div>
+
+<footer>&copy; KAILAN'S ETHICAL HACKING GUIDE &nbsp;
+  <script src="script.js"></script>
+  </body>
+  </html>
+  

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SSH // Kailan's Ethical Hacking Guide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">&gt;_ <span>Kailan's Ethical Hacking Guide</span></a>
+  <a href="index.html">Home</a>
+  <a href="cli.html">CLI</a>
+  <a href="ssh.html">SSH</a>
+  <a href="nmap.html">Nmap</a>
+  <a href="wireshark.html">Wireshark</a>
+  <a href="hydra.html">Hydra</a>
+  <a href="bruteforce.html">Brute Force</a>
+  <div class="search-wrapper">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="search-input" placeholder="SEARCH..." autocomplete="off" spellcheck="false">
+    <div id="search-results"></div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="page-num">// 02</div>
+  <h1>Secure Shell</h1>
+  <div class="page-subtitle">ENCRYPTED REMOTE ACCESS</div>
+</div>
+
+<div class="page-wrap">
+
+  <div class="section-label">What is SSH?</div>
+  
+
+  <div class="definitions">
+    <p>
+      Through Secure Shell, you can remotely access other computers which you cannot do through a 
+      graphical interface. Before SSH, you had to log in manually to every computer. Now, you can
+      just do it if you know the IP address and password. An example command is below:
+    </p>
+  </div>
+  <div class="code-block">
+<span class="out">ssh kailanc@170.3.24.15</span>
+  </div>
+
+  <div class="definitions">
+    <p>
+      The ssh part is the command to the computer, followed by the username and IP address of the target account/device. 
+      It will prompt you to enter the password. You are unable to see the password written - it is hidden for privacy reasons, 
+      so make sure you type it correctly. Once you enter the password, you are officially logged into the device. You now have
+      access to all files and data on the computer, and can search around for what you are looking for.
+    </p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">SSH Benefits</div>
+      <h3>Data security</h3>
+      <p>SSH is resistant to brute-force attacks because it uses public-key authentification.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔐</div>
+      <h3>Efficiency</h3>
+      <p>DIfferent tasks like server backups or software updates can be securely ran in SSH.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>Access to other Computers</h3>
+      <p>SSH gives you the ability to log into other computers without physically being near them.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>&copy; KAILAN'S ETHICAL HACKING GUIDE &nbsp;
+  <script src="script.js"></script>
+  </body>
+  </html>
+  

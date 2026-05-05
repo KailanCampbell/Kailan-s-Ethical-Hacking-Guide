@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireshark // Kailan's Ethical Hacking Guide</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">&gt;_ <span>Kailan's Ethical Hacking Guide</span></a>
+  <a href="index.html">Home</a>
+  <a href="cli.html">CLI</a>
+  <a href="ssh.html">SSH</a>
+  <a href="nmap.html">Nmap</a>
+  <a href="wireshark.html">Wireshark</a>
+  <a href="hydra.html">Hydra</a>
+  <a href="bruteforce.html">Brute Force</a>
+  <div class="search-wrapper">
+    <span class="search-icon">⌕</span>
+    <input type="text" id="search-input" placeholder="SEARCH..." autocomplete="off" spellcheck="false">
+    <div id="search-results"></div>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="page-num">// 04</div>
+  <h1>Wireshark</h1>
+  <div class="page-subtitle">PACKET ANALYZER</div>
+</div>
+
+<div class="page-wrap">
+
+  <div class="section-label">// What is a Packet?</div>
+  <h2 class="section-title">Intor to Network Traffic</h2>
+
+  <div class="definitions">
+    <p>
+      When computers want to communicate with each other, they send <span class="highlight-text">packets</span>, which
+      contains a piece of broken-up data, plus header information (source address, destination address,
+      protocol, sequencing info) so the reciever can decode the message and order everything. It is useful
+      for incident response and looking for suspicious activity or interactions through networks.
+    </p>
+  </div>
+
+  <div class="section-label">// Guide to Wireshark</div>
+  <h2 class="section-title">Captures</h2>
+
+  <div class="definition">
+    <p>
+      Wireshark displays all network traffic passing through your network interface in real time.
+      It shows the different packets moving through your network and contains contextual information about them.
+      This context is invaluable for understanding what is going on in your network.
+    </p>
+  </div>
+
+  <div class="code-block">
+<span class="comment">── Sample Wireshark capture: HTTP login over unencrypted connection ──</span>
+<span class="out"></span>
+<span class="out">No.  Time     Source          Dest            Protocol  Info</span>
+<span class="out">───────────────────────────────────────────────────────────────────</span>
+<span class="out">47   0.421s   192.168.1.105   192.168.1.1     HTTP      POST /login.php</span>
+<span class="out">48   0.422s   192.168.1.1     192.168.1.105   HTTP      HTTP/1.1 200 OK</span>
+<span class="out"></span>
+<span class="comment">── Packet 47 expanded: HTTP POST body (plaintext) ──</span>
+<span class="out">  Line-based text data:</span>
+<span class="found">    username=admin&password=hunter2</span>
+  </div>
+
+  <div class="definitions">
+    <h3>What This Means</h3>
+    <p>
+      Packet 47 is a login form submission. The data is unencrypted and in plain text because it 
+      uses HTTP (and not HTTPS). 
+    </p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">HTTP</div>
+      <h3>Unencrypted Login</h3>
+      <p>HTTP logins reveal login information in plaintext. Any observer on the network can read them.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">DNS</div>
+      <h3>Domain Queries</h3>
+      <p>DNS requests reveal what hosts a machine is talking to, which is useful for mapping the network's infrastructure.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">ARP</div>
+      <h3>Network Mapping</h3>
+      <p>ARP packets reveal a node's MAC and IP address pairings, giving you a roster of the local network.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>&copy; KAILAN'S ETHICAL HACKING GUIDE &nbsp;
+  <script src="script.js"></script>
+  </body>
+  </html>
+  
